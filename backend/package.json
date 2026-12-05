@@ -1,0 +1,26 @@
+{
+  "name": "supermarket-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST para comparar precios, cantidades y catálogo por supermercado",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "start:prod": "node src/db/migrate.js && node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "pg": "^8.13.0",
+    "zod": "^4.0.0"
+  }
+}

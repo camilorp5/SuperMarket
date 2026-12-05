@@ -1,0 +1,14 @@
+# PostgreSQL local para desarrollo: `docker compose up -d`
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: supermarket
+      POSTGRES_PASSWORD: supermarket
+      POSTGRES_DB: supermarket
+    ports:
+      - "${DB_PORT:-5432}:5432"   # cambia DB_PORT si 5432 está ocupado
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
